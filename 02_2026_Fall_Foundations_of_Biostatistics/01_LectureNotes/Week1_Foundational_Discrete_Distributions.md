@@ -88,4 +88,12 @@ pbinom(q = 2, size = 10, prob = 0.25)  # 0.526
 
 | #  | Package   | Description | Example |
 |----|-----------|-------------|---------|
-|  |  |  |  |
+| 01 | stats | Built into R. Probability distributions and tests. | `pbinom(2, 10, 0.25)` |
+| 02 | tidyverse | Bundle: dplyr, ggplot2, readr, tidyr and more. | `library(tidyverse)` |
+| 03 | dplyr | Filter, sort, group and summarize data. | `df %>% group_by(sex) %>% summarize(mean(a1c))` |
+| 04 | ggplot2 | Graphs: histograms, bar charts, boxplots. | `ggplot(df, aes(a1c)) + geom_histogram()` |
+| 05 | readr | Read CSV files into R. | `read_csv("data.csv")` |
+| 06 | rmarkdown | Knit .Rmd files into HTML or PDF. | Click Knit |
+| 07 | knitr | Clean tables in knitted files. | `knitr::kable(df)` |
+| 08 | janitor | Clean column names, quick counts. | `tabyl(df, smoker)` |
+| 09 | broom | Turn test and model results into tables. | `tidy(t.test(a1c ~ sex, df))` |
