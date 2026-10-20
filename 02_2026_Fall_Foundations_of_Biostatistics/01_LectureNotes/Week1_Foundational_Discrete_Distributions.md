@@ -14,6 +14,76 @@ These are my notes from HSE 712: Foundations of Biostatistics. Week 1 was design
 | 06 | Measures of center |  |  |
 | 07 | Measures of spread |  |  |
 
+## Binomial Quick Reference
+
+**Setup:** $n$ trials (for example, patients called),
+each a success with chance $p$.
+$X$ is the number of successes.
+
+### The formula (PMF)
+
+The **probability mass function (PMF)** gives the
+chance of *exactly* $k$ successes:
+
+$$P(X = k) = \binom{n}{k} p^{k} (1-p)^{n-k}$$
+
+| Piece | Meaning |
+|-------|---------|
+| $\binom{n}{k}$ | "n choose k": ways to pick which trials succeed |
+| $p^{k}$ | chance that all $k$ successes happen |
+| $(1-p)^{n-k}$ | chance that the other $n-k$ trials fail |
+
+### Translating the question
+
+| The problem says | Counts | Math | R code |
+|------------------|--------|------|--------|
+| exactly 4 | 4 | $P(X = 4)$ | `dbinom(4, n, p)` |
+| at most 4 | 0 to 4 | $P(X \le 4)$ | `pbinom(4, n, p)` |
+| fewer than 4 | 0 to 3 | $P(X < 4)$ | `pbinom(3, n, p)` |
+| at least 4 | 4 to n | $P(X \ge 4)$ | `1 - pbinom(3, n, p)` |
+| more than 4 | 5 to n | $P(X > 4)$ | `1 - pbinom(4, n, p)` |
+| 4 to 7, inclusive | 4 to 7 | $P(4 \le X \le 7)$ | `pbinom(7, n, p) - pbinom(3, n, p)` |
+
+**Minus-one rule:** `pbinom(q, ...)` means "q or fewer."
+When the question keeps the lower number in (at least 4,
+or 4 to 7), the part you subtract stops one below it (3).
+
+### R functions
+
+| Code | Gives you |
+|------|-----------|
+| `dbinom(x, size, prob)` | exactly x (the PMF) |
+| `pbinom(q, size, prob)` | q or fewer (**cumulative probability**) |
+| `1 - pbinom(q, size, prob)` | more than q (**complement rule**) |
+| `sum(dbinom(0:3, size, prob))` | same as `pbinom(3, ...)` |
+| `round(value, 3)` | rounds to 3 decimal places |
+
+`size` is $n$, the number of trials.
+`prob` is $p$, the chance of success on each trial.
+
+### LaTeX cheat sheet
+
+| Type this | Renders as | Meaning |
+|-----------|------------|---------|
+| `\sum_{k=0}^{3}` | $\sum_{k=0}^{3}$ | **sigma**: add up, from 0 to 3 |
+| `\binom{n}{k}` | $\binom{n}{k}$ | "n choose k" |
+| `p^{n-k}` | $p^{n-k}$ | exponent (braces for 2+ characters) |
+| `\le` and `\ge` | $\le$ and $\ge$ | at most and at least |
+| `;` and `\ ` | | separator and small space |
+| `$...$` | | math inside a sentence |
+| `$$...$$` | | math on its own centered line |
+
+### Worked example
+
+**Question:** You call 10 patients, and each shows up
+with a 25% chance. What's the chance 2 or fewer show up?
+
+$$P(X \le 2;\ n = 10,\ p = 0.25) = \sum_{k=0}^{2}\binom{10}{k}(0.25)^{k}(0.75)^{10-k}$$
+
+```r
+pbinom(q = 2, size = 10, prob = 0.25)  # 0.526
+```
+
 ## Packages
 
 | #  | Package   | Description | Example |
