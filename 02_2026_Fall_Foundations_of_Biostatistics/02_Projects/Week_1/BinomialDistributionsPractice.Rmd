@@ -1,0 +1,218 @@
+---
+title: "Binomial Distributions Practice Worksheet"
+subtitle: "HSE 712"
+author: "STUDENT NAME: Steven Hutchins"
+date: "Fall 2026"
+output:
+  pdf_document: default
+  html_document:
+    toc: true
+    toc_float: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Binomial Distributions
+
+$$X \sim \text{Binomial}(n, p)$$
+
+Let $X$ be a binomial random variable with parameters $n$ and $p$, where $n$ = sample size and $p = P(X_i = 1)$ for any one observation of X. The PDF for X follows:  
+
+$$ P(X=k) = \binom{n}{k}(p)^{k}(1 - p)^{1-k}  \;\;\; for \; \;\; k = 0, 1, 2, ...,n$$
+
+Solve for the empty cells (`[FILL IN]`) in each problem below. Each problem is a unique condition; problems are not related. One example is provided.  
+
+**Note:** There may be more than one way to solve each item. One solution is sufficient.   
+
+## Example 
+
+**Concept:**
+
+$$P(X = 10;\ n = 25,\ p = 0.42)$$
+
+**Equation to solve using the pdf:**
+
+$$\binom{25}{10}(0.42)^{10}(1 - 0.42)^{25-10}$$ 
+
+**R code:**
+
+```{r problem-0}
+dbinom(x = 10, size = 25, prob = 0.42)
+```
+
+**Answer:** `0.158`
+
+---
+
+## Problem 1
+
+**Concept:**
+
+$$P(X = 0;\ n = 10,\ p = 0.25)$$
+
+**Equation to solve using the pdf:**
+
+$$\binom{10}{0}(0.25)^{0}(1 - 0.25)^{10}$$
+
+**R code:** `[FILL IN]`   
+
+```{r problem-1}
+# Your code here
+dbinom(x = 0, size = 10, prob = 0.25)
+```
+
+**Answer:** `0.056`
+
+---
+
+## Problem 2
+
+**Concept:**
+
+$$P(X < 4;\ n = 10,\ p = 0.25)$$
+
+**Equation to solve using the pdf:** `[FILL IN]`   
+
+$$\sum_{k=0}^{3}\binom{10}{k}(0.25)^{k}(1-0.25)^{10-k}$$
+
+**R code:**
+
+```{r problem-2}
+pbinom(q = 3, size = 10, prob = 0.25)
+
+# This works too:
+sum(dbinom(x = c(0:3), size = 10, prob = 0.25))
+```
+
+**Answer:** `0.776`
+
+---
+
+## Problem 3
+
+**Concept:**
+
+$$P(X \geq 4;\ n = 10,\ p = 0.25)$$
+
+**Equation to solve using the pdf:** `[FILL IN]`
+
+$$1-\sum_{k=0}^{3}\binom{10}{k}(0.25)^{k}(1-0.25)^{10-k}$$
+
+**R code:**  
+
+```{r problem-3}
+1 - pbinom(3, 10, 0.25)
+```
+
+**Answer:** `0.224`
+
+---
+
+## Problem 4
+
+**Concept:**`[FILL IN]`  
+
+$$P(X \le 2;\ n = 10,\ p = 0.25)$$
+
+**Equation to solve using the pdf:**  
+
+$$\sum_{k=0}^{2}\binom{10}{k}(0.25)^{k}(1 - 0.25)^{10-k}$$  
+
+**R code:**
+
+```{r problem-4}
+pbinom(q = 2, size = 10, prob = 0.25)
+```
+
+**Answer:** `0.526`
+
+---
+
+## Problem 5
+
+**Concept:** `[FILL IN]`
+
+$$P(X \ge 3;\ n = 10,\ p = 0.25)$$
+
+**Equation to solve using the pdf:**  
+
+$$1 - \sum_{k=0}^{2}\binom{10}{k}(0.25)^{k}(1 - 0.25)^{10-k}$$
+
+**R code:**   
+
+```{r problem-5}
+1 - pbinom(q = 2, size = 10, prob = 0.25)
+```
+
+**Answer:** `0.474`
+
+---
+
+## Problem 6
+
+**Concept:**  
+
+$$P(X \le 15;\ n = 85,\ p = 0.20)$$
+
+**Equation to solve using the pdf:** `[FILL IN]`  
+
+$$\sum_{k=0}^{15}\binom{85}{k}(0.20)^{k}(1 - 0.20)^{85-k}$$
+
+**R code:**
+
+```{r problem-6}
+pbinom(q = 15, size = 85, prob = 0.20)
+```
+
+**Answer:** `0.351`
+
+---
+
+## Problem 7
+
+**Concept:** `[FILL IN]`
+
+$$P(X \ge 5;\ n = 20, \ p = 0.10)$$
+
+**Equation:**
+
+$$\sum_{k=5}^{20}\binom{20}{k}(0.10)^{k}(1 - 0.10)^{20-k}$$
+Same as:  
+$$\sum_{k=0}^{20}\binom{20}{k}(0.10)^{k}(1 - 0.10)^{20-k} - \sum_{k=0}^{4}\binom{20}{k}(0.10)^{k}(1 - 0.10)^{20-k} $$
+
+Same as:  
+$$1 - \sum_{k=0}^{4}\binom{20}{k}(0.10)^{k}(1 - 0.10)^{20-k} $$
+**R code:**  
+
+```{r problem-7}
+pbinom(q = 20, size = 20, prob = 0.10) - pbinom(q = 4, size = 20, prob = 0.10)
+
+```
+
+**Answer:** `0.043`
+
+---
+
+## Problem 8
+
+**Concept:** `[FILL IN]`   
+
+$$P(3 \le X \le 7;\ n = 30,\ p = 0.20)$$
+
+
+**Equation to solve using the pdf:**     
+$$\sum_{k=3}^{7}\binom{30}{k}(0.20)^{k}(1 - 0.20)^{30-k} $$
+
+Same as: 
+$$\sum_{k=0}^{7}\binom{30}{k}(0.20)^{k}(1 - 0.20)^{30-k} - \sum_{k=0}^{2}\binom{30}{k}(0.20)^{k}(1 - 0.20)^{30-k}$$  
+
+
+**R code:** 
+
+```{r problem-8}
+pbinom(q = 7, size = 30, prob = 0.20) - pbinom(q = 2, size = 30, prob = 0.20)
+```
+
+**Answer:** `0.717`
