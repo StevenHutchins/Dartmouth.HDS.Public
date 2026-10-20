@@ -1,4 +1,4 @@
-## Week 5 Lecture Notes - Foundational Discrete Distributions
+## Week 1 Lecture Notes - Foundational Discrete Distributions
 
 These are my notes from HSE 712: Foundations of Biostatistics. Week 1 was designed to provide an introduction to foundational discrete distributions.
 
