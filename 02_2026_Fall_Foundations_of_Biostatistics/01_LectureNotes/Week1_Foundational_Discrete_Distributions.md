@@ -84,6 +84,44 @@ $$P(X \le 2;\ n = 10,\ p = 0.25) = \sum_{k=0}^{2}\binom{10}{k}(0.25)^{k}(0.75)^{
 pbinom(q = 2, size = 10, prob = 0.25)  # 0.526
 ```
 
+#### Solving it by hand
+
+Each row: (ways it can happen) × (chance of the shows)
+× (chance of the no-shows). Do one row per number of
+successes (0, 1, 2), then add the rows.
+
+**Step 1: Ways it can happen.** A **combination**,
+"10 choose k," counts the groups of patients who could show.
+
+$$\binom{n}{k} = \frac{n!}{k!\,(n-k)!}$$
+
+A **factorial** (!) means multiply down to 1,
+for example $4! = 4 \times 3 \times 2 \times 1 = 24$.
+By definition, $0! = 1$.
+
+**Step 2: Chance the successes happen.** $(0.25)^{k}$
+means multiply 0.25 by itself k times.
+Any number to the power 0 is 1.
+
+**Step 3: Chance everyone else doesn't show.**
+$(0.75)^{10-k}$, where 0.75 is the chance one patient
+doesn't show, and $10-k$ is how many didn't.
+
+**Step 4: Multiply each row, then add.**
+
+| Show up (k) | Ways | Shows | No-shows | Row result |
+|-------------|------|-------|----------|------------|
+| 0 | $\binom{10}{0} = 1$ | $0.25^{0} = 1$ | $0.75^{10} \approx 0.0563$ | 0.0563 |
+| 1 | $\binom{10}{1} = 10$ | $0.25^{1} = 0.25$ | $0.75^{9} \approx 0.0751$ | 0.1877 |
+| 2 | $\binom{10}{2} = 45$ | $0.25^{2} = 0.0625$ | $0.75^{8} \approx 0.1001$ | 0.2816 |
+
+$$P(X \le 2) = 0.0563 + 0.1877 + 0.2816 \approx 0.526$$
+
+**Why multiply, then add?** Within a row, all three
+pieces must happen together, and "and" means multiply.
+"2 or fewer" means 0 *or* 1 *or* 2, and "or" means add.
+The result matches `pbinom(2, 10, 0.25)`.
+
 ## Packages
 
 | #  | Package   | Description | Example |
