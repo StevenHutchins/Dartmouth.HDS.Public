@@ -1,12 +1,12 @@
 ---
 title: "Poisson Distributions Practice Worksheet"
 subtitle: "Foundations of Biostatistics (HSE 712)"
-author: "STUDENT NAME: ______________________"
+author: "STUDENT NAME: Steven Hutchins"
 output:
+  pdf_document: default
   html_document:
     toc: true
     toc_float: true
-  pdf_document: default
 ---
 
 ```{r setup, include=FALSE}
@@ -58,7 +58,7 @@ exp(-2) * (2^4) / factorial(4)
 
 **Concept:** `[FILL IN]`   
 
-
+$$P(X = 6;\ \mu = 4)$$
 
 
 **Equation using the pdf:** 
@@ -90,7 +90,7 @@ $$\sum_{k=0}^{2} \frac{e^{-4} \cdot 4^{k}}{k!}$$
 **R code:** `[FILL IN]`
 
 ```{r problem-2}
-# Your code here
+ppois(q = 2, lambda = 4)
 
 ```
 
@@ -106,7 +106,7 @@ $$P(X > 6;\ \mu = 4)$$
 
 **Equation:** `[FILL IN]`
 
-$$ %% Write the LaTeX equation here %%$$
+$$1 - \sum_{k=0}^{6} \frac{e^{-4} \cdot 4^{k}}{k!}$$ 
 
 **R code:**  
 
@@ -127,7 +127,7 @@ $$P(X \geq 6;\ \mu = 4)$$
 
 **Equation:** `[FILL IN]`
 
-$$ %% Write the LaTeX equation here %%$$
+$$1 - \sum_{k=0}^{5} \frac{e^{-4} \cdot 4^{k}}{k!}$$
 
 **R code:**  
 
@@ -157,7 +157,7 @@ $$\sum_{k=0}^{5} \frac{e^{-4} \cdot 4^{k}}{k!} - \sum_{k=0}^{2}\frac{e^{-4} \cdo
 **R code:** `[FILL IN]`
 
 ```{r problem-5}
-# Your code here
+ppois(q = 5, lambda = 4) - ppois(q = 2, lambda = 4)
 
 ```
 
