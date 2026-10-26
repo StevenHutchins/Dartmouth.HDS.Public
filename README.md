@@ -13,10 +13,7 @@ Each course has it's own folder, named by sequential course order, year, term, a
 - `01_2026_Fall_Foundations_in_data_science`
 
 Inside every course folder:
-- `01_LectureNotes/`: weekly notes from lectures and readings
-- `02_Projects/`: projects and practice work
-- `03_Resources/`: references, cheat sheets, and links
-- `04_Final/`: the final project for the course
+- `01_Projects/`: deliverables and projects related to the course
 
 ## Courses
 | # | Term | Course | Description |
