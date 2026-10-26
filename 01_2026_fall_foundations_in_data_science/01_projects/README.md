@@ -2,4 +2,4 @@
 
 | Project | Tools | Description | Conclusions |
 |---------|-------|-------------|-------------|
-|  |  |  |  |
+| TCGA Breast Cancer Gene Analysis | R/RStudio, Overleaf (LaTeX), GitHub | Exploratory analysis of raw RNA-seq counts for 60,660 genes across 1,231 TCGA-BRCA samples (1,111 primary tumors, 113 normal tissue, 7 metastatic). COL1A1 and FN1 were chosen as the two genes with the largest tumor-minus-normal difference in mean counts, then compared with 10 random genes using summary statistics, a histogram, scatter plot, violin plot, heatmap and mean-difference plot. | COL1A1 is higher in primary tumors than in normal tissue (about 412,800 vs. 84,700 mean counts, roughly five-fold), and FN1 rises closely with it. That is consistent with the collagen-rich tissue around breast tumors. The random genes did not separate tumor from normal, so the COL1A1 and FN1 signal is not typical. Limits: counts were not normalized, no statistical tests were run, and the metastatic group has only 7 samples. |
