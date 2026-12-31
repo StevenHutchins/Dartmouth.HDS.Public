@@ -2,18 +2,13 @@
 
 
 
-Hello world! My name is Steven Hutchins and I'm working on my online MS in Health Data Science at Dartmouth Geisel School of Medicine. This repo collects my lecture notes, practice work, and projects from each course.
+Hello world! My name is Steven Hutchins and I'm working on my online MS in Health Data Science at Dartmouth Geisel School of Medicine. This repo collects my projects and supports project submission and peer collaboration.
 
 
 
 ## How this repo is organized
 
-Each course has it's own folder, named by sequential course order, year, term, and course name. 
-
-- `01_2026_Fall_Foundations_in_data_science`
-
-Inside every course folder:
-- `01_Projects/`: deliverables and projects related to the course
+Each project has it's own folder containing all relevant publishable resources.
 
 ## Courses
 | # | Term | Course | Description |
@@ -44,5 +39,5 @@ R, RStudio, Bash, Git and GitHub, and LaTeX (Overleaf), Cyberduck
 
 ## Note
 
-This repo doesn't contain any patient data or protected health information. All examples use public or synthetic data.
+This repo doesn't contain any proprietary educational materials, patient data, or protected health information. All examples use public or synthetic data.
 
